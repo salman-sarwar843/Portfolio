@@ -1,0 +1,666 @@
+<html>
+
+<head>
+
+<title>  </title>
+
+<!-- CSS Start -->
+<style>
+
+/* ===== Reset & Base ===== */
+    :root{
+      --max-width:1100px;
+      --accent:#0b6efd;
+      --muted:#6b7280;
+      --bg:#ffffff;
+      --card:#f8fafc;
+      --radius:12px;
+      --page-padding:20px;
+      --body-font: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--body-font);
+      background: linear-gradient(180deg, #fbfdff 0%, #f6f8fb 100%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px 16px;
+      line-height:1.6;
+    }
+    a{color:var(--accent); text-decoration:none}
+    img{max-width:100%;display:block;height:auto}
+
+
+
+/* ===== Article Body Start===== */
+    article.post-article{
+      background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.98));
+      padding:24px;
+      border-radius:12px;
+    }
+    article h1{font-size:1.6rem; margin-top:0}
+    article h2{
+      font-size:1.18rem;
+      margin:20px 0 10px;
+      color:#071232;
+    }
+    article p{margin:0 0 14px; color:#283046; font-size:1rem}
+    .lead{font-size:1.05rem; color:#3b4a67; margin-bottom:14px}
+
+    /* Quote / callout */
+    .callout{
+      border-left:4px solid var(--accent);
+      padding:12px 16px;
+      background: #f6f9ff;
+      border-radius:8px;
+      margin:14px 0;
+      color:#223047;
+    }
+
+/* ===== Article Body End ===== */
+
+
+
+/* ===== Layout Start===== */
+
+    .wrap{
+      max-width:var(--max-width);
+      margin:0 auto;
+      background:var(--bg);
+      border-radius:16px;
+      box-shadow:0 8px 30px rgba(15,23,42,0.06);
+      overflow:hidden;
+    }
+    .post-header{
+      padding:28px 28px 18px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:18px;
+      align-items:center;
+    }
+    .post-meta{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      color:var(--muted);
+      font-size:0.92rem;
+    }
+
+    .post-title{
+      font-size:1.9rem;
+      margin:0;
+      line-height:1.15;
+      letter-spacing:-0.02em;
+      font-weight:700;
+    }
+
+    .feature-img{
+      width:100%;
+      max-height:480px;
+      overflow:hidden;
+      border-radius:12px;
+      position:relative;
+    }
+    .feature-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition:transform .6s ease;
+    }
+    .feature-img:hover img{ transform: scale(1.03); }
+
+    .content{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:28px;
+      padding:28px;
+    }
+
+    /* Single-column on small screens */
+    @media (max-width:920px){
+      .content{grid-template-columns:1fr; padding:20px;}
+      .post-header{padding:20px;}
+    }
+
+/* ===== Layout End ===== */
+
+ /* ===== FAQ ===== */
+    .faq{margin-top:18px}
+    .faq .q{
+      background:white;
+      border-radius:10px;
+      border:1px solid #eef2f7;
+      padding:12px;
+      margin-bottom:8px;
+      cursor:pointer;
+    }
+    .faq .q .question{display:flex;justify-content:space-between;align-items:center}
+    .faq .a{display:none;padding:12px;border-top:1px solid #f3f6fa;color:#334155}
+    .faq .q.open .a{display:block}
+
+ /* ===== FAQ End===== */
+
+/* ===== CTA ===== */
+    .cta{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      background:linear-gradient(90deg, rgba(11,110,253,0.05), rgba(11,110,253,0.02));
+      padding:16px;
+      border-radius:12px;
+      margin-top:20px;
+    }
+    .cta .text{flex:1}
+    .cta h3{margin:0 0 4px;font-size:1.05rem}
+    .cta p{margin:0;color:var(--muted)}
+    .btn{
+      display:inline-block;
+      border:0;
+      background:var(--accent);
+      color:white;
+      padding:12px 18px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      box-shadow:0 6px 18px rgba(11,110,253,0.18);
+    }
+
+/* ===== CTA End===== */
+
+/* ===== Sidebar ===== */
+    aside.sidebar{
+      position:sticky;
+      top:28px;
+      height:max-content;
+      align-self:start;
+      gap:12px;
+      display:flex;
+      flex-direction:column;
+    }
+    .card{
+      background:var(--card);
+      padding:14px;
+      border-radius:12px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    .meta-item{font-size:0.95rem;color:var(--muted);margin-bottom:8px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .tag{font-size:0.85rem;background:#eef6ff;padding:6px 10px;border-radius:999px;color: #0b3f7a}
+
+/* ===== Sidebar End ===== */
+
+
+
+</style>
+<!-- CSS End -->
+
+</head>
+
+
+
+<body>
+<!-- ARTICLE START -->
+
+<div class="wrap" role="article" aria-labelledby="post-title">
+
+
+
+<!-- Header: title, feature image -->
+
+    <header class="post-header">
+
+      <div class="post-meta" aria-hidden="true">
+
+ <h1 id="post-title" class="post-title">
+Who Are You? The Reality Behind Every “Content Writer”</h1>
+
+<!-- REPLACE: feature image URL -->
+
+      <div class="feature-img" id="feature-img" aria-hidden="false">
+                <img src=" url ">
+      </div>
+    </header>
+
+<!-- Header: title, feature image End -->
+
+
+<!-- H1 Section (lead / intro) -->
+
+ <section id="h1-section">
+
+<!-- REPLACE: H1 -->
+
+ <h1> Understanding Your Identity as a Writer </h1>
+
+<!-- REPLACE: paragraph -->
+
+<p class="lead">
+
+I often notice that almost every content writer profile mentions, “I am a content writer.”
+I’m not here to degrade anyone or prove them wrong my only point is: do you really know who you are?
+Are you sure you’re truly a content writer?
+Is what you’ve written in your profile actually what you are?
+Let’s go deeper into this and decide whether you really understand the title you proudly carry.
+
+</p>
+
+</section>
+
+<!-- H1 Section (lead / intro) End -->
+
+<!-- H2 Section 1 -->
+
+<section id="section-1">
+
+<!-- REPLACE: Heading 2 -->
+
+<h2> What Is Content Writing? </h2>
+
+<!-- REPLACE: paragraph -->
+
+<p> Everyone knows that content writing is a skill, it's the ability to express knowledge, experience, or work in words.
+In simple terms, transforming an idea or thought into professional words is called content writing. </p>
+ 
+</section>
+
+<!-- H2 Section 1 End -->
+
+
+<!-- H2 Section 3 -->
+
+<section id="section-3">
+
+<!-- REPLACE: Heading 2-->
+
+<h2> The Importance of Specialization </h2>
+
+
+<!-- REPLACE: paragraph -->
+<p>
+Content writing is a fundamental skill, but if we work as freelancers, we must decide which type of content we specialize in.
+It’s not wrong to handle multiple types, but if someone calls themselves both a content writer and a creative writer,
+they are actually referring to two entirely different and broad branches of writing.</p>
+</section>
+
+<!-- H2 Section 2 End -->
+
+
+<!-- H2 Section 4 -->
+
+<section id="section-1">
+
+<!-- REPLACE: Heading 2 -->
+
+<h2> The Problem with the “All-in-One” Mindset </h2>
+
+<!-- REPLACE: paragraph -->
+
+<p> It often happens that a fresher joins the field and immediately writes in their profile:
+“I am a professional content writer and creative writer.”
+But the truth is, they don’t even know what they truly are.
+Becoming an expert in even one of these fields is already a big achievement  because both are deep and demanding. </p>
+</section>
+
+
+<!-- H2 Section 5 -->
+
+<section id="section-1">
+
+<!-- REPLACE: Heading 2 -->
+
+<h2> Why You Should Focus on One Field First </h2>
+
+<!-- REPLACE: paragraph -->
+
+<p> These aren’t small categories.
+We should focus on one thing at a time.
+Once we master it and gain enough experience at least a year or more  then we can move on to the next field.
+</p>
+</section>
+
+<!-- H2 Section 6 -->
+
+<section id="section-1">
+
+<!-- REPLACE: Heading 2 -->
+
+<h2> The Trend of Overclaiming </h2>
+
+<!-- REPLACE: paragraph -->
+
+<p> Nowadays, everyone writes things like:
+“I am a content writer, creative writer, copywriter, content strategist, social media writer...”
+But their experience is only six months or a year.
+How can anyone become an expert in all these fields in such a short time?
+</p>
+</section>
+
+
+<!-- H2 Section 7 -->
+
+<section id="section-1">
+
+<!-- REPLACE: Heading 2 -->
+
+<h2> What Content Writing Includes
+ </h2>
+
+<!-- REPLACE: paragraph -->
+
+<p> As discussed earlier, content writing is expressing your thoughts, knowledge, or experience in a professional manner.
+</p>
+
+<h3> It covers the following major types:
+ </h3>
+
+<p> Article Writing <br> Ghost Writing <br> Blogging <br> Academic Writing <br> Freelance Writing
+<br>Reviews Writing <br> Technical Writing <br> Web Content Writing
+ <br> Business Writing
+ <br> Journalism Writing
+</p>
+
+</section>
+
+
+
+<!-- H2 Section 8 -->
+
+<section id="section-1">
+
+<!-- REPLACE: Heading 2 -->
+
+<h2> What Creative Writing Includes
+ </h2>
+
+<!-- REPLACE: paragraph -->
+
+<p> Creative writing is also about expressing ideas and experiences through words but it focuses on imagination, emotion, and free expression rather than information.
+</p>
+
+<h3> It covers the following major types:
+ </h3>
+
+<p> Fictional or Non-fictional Stories
+ <br> Lyrics <br> Entertainment Scripts <br> Expression of Thoughts
+ <br> Poems
+<br>Novals 
+
+</p>
+</section>
+
+<!-- H2 Section 9 -->
+
+<section id="section-1">
+
+<!-- REPLACE: Heading 2 -->
+
+<h2> Key Difference Between Content and </h2>
+
+<h3> Creative Writing </h3>
+
+<!-- REPLACE: paragraph -->
+
+<p> Creative writing follows a free, expressive style. </p>
+
+<h3> Content Writing </h3>
+
+<p> On the other hand, focuses on facts, information, instruction, and business strategy. </p>
+</section>
+
+
+
+
+<!-- H2 Section 10 -->
+
+<section id="section-1">
+
+<!-- REPLACE: Heading 2 -->
+
+<h2> Can One Person Do It All?
+ </h2>
+
+<!-- REPLACE: paragraph -->
+
+<p> It’s hard to believe that one person can simultaneously write a novel, a movie script, and business articles or web content.
+It’s not impossible, but it requires exceptional skill, time management, and deep understanding.
+If someone truly masters all of this, that’s certainly impressive.
+</p>
+</section>
+
+
+
+<!-- H2 Section 6 -->
+
+<section id="section-1">
+
+<!-- REPLACE: Heading 2 -->
+
+<h2> A Message to the Writing Community </h2>
+
+<!-- REPLACE: paragraph -->
+
+<p> My purpose in writing this is to speak to my community and peers 
+to ask: who are we really?
+Are we truly what we claim and present ourselves to be?
+If yes, then it’s a moment of pride for us 
+because we are professionals in our field, not pretenders. </p>
+</section>
+
+
+<!-- H2 Section 6 -->
+
+<section id="section-1">
+
+<!-- REPLACE: Heading 2 -->
+
+<h2> A Commitment to Growth </h2>
+
+<!-- REPLACE: paragraph -->
+
+<p> Today, we’ve decided who we are  we are experts, not jokers.
+If you liked this post, please share your valuable thoughts.
+I’ll continue sharing more content on similar topics to reach more experts 
+so I can learn from my seniors,
+and the freshers can learn from me.
+This exchange keeps our minds fresh, builds clarity, and strengthens confidence.
+</p>
+</section>
+
+<!-- H2 Section 6 -->
+
+<section id="section-1">
+
+<!-- REPLACE: Heading 2 -->
+
+<h2> Final Words Writing Is Life
+ </h2>
+
+<!-- REPLACE: paragraph -->
+
+<p> Follow, connect, or message me anytime 
+I’m always open to talk.
+Because for me, writing isn’t just a profession  it’s my life,
+and I truly enjoy every part of it. 
+</p>
+</section>
+
+<!-- FAQs section -->
+
+          <section id="faqs" style="margin-top:18px">
+            <h2>FAQs</h2>
+            <div class="faq" id="faq-list">
+              <div class="q" data-index="1" tabindex="0">
+                <div class="question">
+                  <strong>Q: What Is Copywriting?</strong>
+                  <span aria-hidden="true">+</span>
+                </div>
+                <div class="a">A: The main takeaway is ... Replace this with your FAQ answer.</div>
+              </div>
+
+              <div class="q" data-index="2" tabindex="0">
+                <div class="question">
+                  <strong>Q: What Is Web Content Writing? </strong>
+                  <span aria-hidden="true">+</span>
+                </div>
+                <div class="a">A: It depends — give an approximate timeframe here.</div>
+              </div>
+
+              <div class="q" data-index="3" tabindex="0">
+                <div class="question">
+                  <strong>Q: What Is Fictional And Non-fictional Writing?</strong>
+                  <span aria-hidden="true">+</span>
+                </div>
+                <div class="a">A: Link to resources or expand with more context.</div>
+              </div>
+            </div>
+          </section>
+
+<!-- FAQs section End -->
+
+<!-- CTA section -->
+
+          <section id="cta-section" style="margin-top:18px">
+            <div class="cta">
+              <div class="text">
+                <h3 id="cta-heading">Ready to take the next step?</h3>
+                <p id="cta-desc">Sign up to get the full guide delivered to your inbox.</p>
+              </div>
+              <div>
+                <a href="#" class="btn" id="cta-button" role="button">Get the Guide</a>
+              </div>
+            </div>
+          </section>
+
+<!-- CTA section End-->
+
+<!-- Sidebar -->
+
+<aside class="sidebar" aria-label="Post sidebar">
+
+<div class="card">
+
+<div class="meta-item">
+<strong>About the author</strong>
+</div>
+
+<div style="display:flex;gap:12px;align-items:center">
+
+<!-- image Url -->
+
+<img src="#">
+
+<!-- Author Name -->
+
+<div>
+<div style="font-weight:700" id="author-full">
+Salman Sarwar
+</div>
+
+<!-- Author Bio -->
+
+<div style="font-size:0.9rem;color:var(--muted)">
+My Name Is Salman Sarwar. I am from Pakistan. Professional Content Writer. SEO Expert.
+</div>
+</div>
+</div>
+
+<div style="margin-top:12px">
+
+<div class="meta-item">Experties</div>
+<div class="tags">
+<div class="tag">Blog Post Writing</div>
+<div class="tag">Article Writing</div>
+<div class="tag">Copywriting</div>
+</div>
+</div>
+</div>
+
+<!-- Quick Links -->
+
+<div class="card" style="margin-top:12px">
+<div class="meta-item"><strong>Quick links</strong></div>
+<ul style="padding-left:18px;margin:0 0 0;color:var(--muted)">
+
+<li><a href="#section-1"> No More Links </a></li>
+
+<li><a href="#section-2"> No More Links </a></li>
+
+<li><a href="#section-3"> No More Links </a></li>
+
+<li><a href="#faqs"> No More Links </a></li>
+
+</ul>
+</div>
+</aside>
+</div>
+</div>
+
+<!-- Sidebar End→
+
+
+
+<!-- ARTICLE End -->
+
+<script> 
+
+<!-- Javascript Start -->
+
+// ===== FAQ accordion behavior =====
+
+    document.querySelectorAll('.faq .q').forEach(function(item){
+      item.addEventListener('click', function(e){
+        var open = this.classList.contains('open');
+        // close all
+        document.querySelectorAll('.faq .q').forEach(function(x){ x.classList.remove('open'); });
+        if(!open) this.classList.add('open');
+      });
+      // keyboard accessibility (Enter/Space)
+      item.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          this.click();
+        }
+      });
+    });
+
+
+// ===== FAQ accordion behavior End =====
+
+
+// Smooth scrolling for sidebar links
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var href = this.getAttribute('href');
+        if(href.startsWith('#')){
+          var el = document.querySelector(href);
+          if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+        }
+      });
+    });
+
+    // Example: update reading time (simple heuristic)
+    (function(){
+      var text = document.getElementById('post-body').innerText || '';
+      var words = text.trim().split(/\s+/).length;
+      var minutes = Math.max(1, Math.round(words / 200));
+      document.getElementById('reading-time').textContent = minutes + ' min read';
+    })();
+
+
+// Smooth scrolling for sidebar links
+
+
+
+<!-- Javascript End -->
+
+</script> </body></html>
+
+
+
+
